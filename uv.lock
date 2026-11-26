@@ -1479,14 +1479,14 @@ wheels = [
 
 [[package]]
 name = "diot"
-version = "0.3.4"
+version = "0.3.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "inflection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/93/e2/c041c3bcbaa87fb3e117be04792ba8fc6a6c9a161f107effcf548f6b492e/diot-0.3.4.tar.gz", hash = "sha256:803c26c02d9693c568d77cc0948e9589efcabc5014ebda37403ccb4521bd342a", size = 69921, upload-time = "2026-04-14T23:11:17.195Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6f/38/d6aa52e07b24cae99c753971440ef9e704e09a6d4c8b290152766da6118e/diot-0.3.6.tar.gz", hash = "sha256:8e3a05a835f5099d1f5f36dabcac5e5669db35acadd6c8430fd11810b6c54fd8", size = 97375, upload-time = "2026-11-26T06:35:38.414035Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f3/14/dff86a4da974833814bb58f1e5905b915c60aba59375fd415b6bca90f654/diot-0.3.4-py3-none-any.whl", hash = "sha256:cbb067ae23711c0a7e5f0145a7c278c015cd57f805b2247ece59fa6f02538cf9", size = 12348, upload-time = "2026-04-14T23:11:18.108Z" },
+    { url = "https://files.pythonhosted.org/packages/79/be/1ea58bb08602e83884eb2d6eb4db70f35046c589c15c71afe1234a8736f2/diot-0.3.6-py3-none-any.whl", hash = "sha256:0ec3619858409f8efbed53022bdf608dba81c45b6707ee405325d11992c12cfa", size = 13320, upload-time = "2026-11-26T06:35:37.483596Z" }
 ]
 
 [[package]]
