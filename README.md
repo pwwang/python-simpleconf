@@ -1,6 +1,11 @@
 # simpleconf
 
-Simple configuration management for python
+<div align="center">
+    <img src="./docs/logo.png" width="220px" alt="python-simpleconf logo" />
+
+   <p style="font-weight:bold;">Simple configuration management for Python</p>
+
+</div>
 
 ## Installation
 ```shell
