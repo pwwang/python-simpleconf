@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.9.7
+
+- chore: update rtoml dependency constraints for Python version compatibility on Linux
+- chore: bump diot to 0.3.6
+- docs: add logo
+
 ## 0.9.6
 
 - feat: add support for default values in environment variable resolution
