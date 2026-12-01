@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.9.8
+
+- deps: allow panpath 0.5.x by widening the upper bound (#4)
+
 ## 0.9.7
 
 - chore: update rtoml dependency constraints for Python version compatibility on Linux
