@@ -12,7 +12,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
     "diot>=0.3.3,<0.4",
-    "panpath>=0.4.8,<0.5",
+    "panpath>=0.4.8,<0.6",
 ]
 
 [tool.hatch.version]
@@ -55,7 +55,7 @@ dev = [
     "pytest-asyncio>=1",
     "backports-asyncio-runner>=1.1.0; python_version < '3.11'",
     "liquidpy>=0.8,<0.9",
-    "panpath[all-async]>=0.4.10",
+    "panpath[all-async]>=0.4.10,<0.6",
     "flake8>=7.3.0",
 ]
 
