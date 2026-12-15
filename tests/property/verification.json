@@ -1,0 +1,94 @@
+{
+ "repo": "python-simpleconf",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.64,
+  "tail": ".........                                                                [100%]\n============================= slowest 5 durations ==============================\n0.36s call     tests/property/test_loader_props.py::test_loader_path_interface_and_sync_async_equivalence\n0.28s call     tests/property/test_config_props.py::test_submodule_first_import_has_no_cycle\n0.22s call     tests/property/test_loader_props.py::test_toml_sync_async_modifier_equivalence\n0.13s call     tests/property/test_loader_props.py::test_late_config_overrides_and_ini_defaults\n0.11s call     tests/property/test_loader_props.py::test_loaders_preserve_nested_containers\n9 passed in 1.46s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_directive_detection_on_unreadable_sources",
+   "pre_fix_commit": "ffce2d7103fb61bf73b225f14c33959319da4620",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.1,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_config_props.py::test_public_api_exports",
+   "pre_fix_commit": "a73b94eb771a71e5b8f42d28ead208db7662466f",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.1,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_loader_path_interface_and_sync_async_equivalence",
+   "pre_fix_commit": "a74a7afb35c3dc4a62933ef9454c12feb7029e21",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.1,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_toml_sync_async_modifier_equivalence",
+   "pre_fix_commit": "91f54b87cb72593855dd26b4ce5b11db2eece647",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.1,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_config_props.py::test_profile_load_switch_and_restore_roundtrip",
+   "pre_fix_commit": "155ead004633a6476785b99d3c1ede30ea9bd596",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "portError: cannot import name 'ProfileConfig' from 'simpleconf' (/home/pwwang/github/.opt-run/property/prefix/python-simpleconf-155ead0046/simpleconf.py)\nE   Failing test case: test_profile_load_switch_and_restore_roundtrip(\nE       scenario=({'default': {}, 'alt-p': {}},\nE        'alt-p'),  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_config_props.py::test_profile_load_switch_and_restore_roundtrip\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.40s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_config_props.py::test_submodule_first_import_has_no_cycle",
+   "pre_fix_commit": "a7ec80b8c9d45fcabcf53a07d2bb2ffc92cd6d6b",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.1,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_ini_extension_alias_equivalence",
+   "pre_fix_commit": "3d792586b06e18dcebac3ef517438dda9047552d",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.5,
+   "tail": "mport config_to_ext\nE   ModuleNotFoundError: No module named 'simpleconf.utils'; 'simpleconf' is not a package\nE   Failing test case: test_ini_extension_alias_equivalence(\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-723/test_ini_extension_alias_equiv0'),\nE       entries={'dash-key': ''},  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_loader_props.py::test_ini_extension_alias_equivalence\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.35s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_loaders_preserve_nested_containers",
+   "pre_fix_commit": "49052ee836d401c13d03c5973d0415536ba81d25",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "    from box import ConfigBox as _ConfigBox\nE   ModuleNotFoundError: No module named 'box'\nE   Failing test case: test_loaders_preserve_nested_containers(\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-724/test_loaders_preserve_nested_c0'),\nE       data={},  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_loader_props.py::test_loaders_preserve_nested_containers\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.58s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_late_config_overrides_and_ini_defaults",
+   "pre_fix_commit": "3e971ca651d4edceb2ecf12f2d40b01f24430f9e",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.0,
+   "tail": "st case: test_late_config_overrides_and_ini_defaults(\nE       # The test always failed when commented parts were varied together.\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-725/test_late_config_overrides_and0'),\nE       first={},  # or any other generated value\nE       second={},  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_loader_props.py::test_late_config_overrides_and_ini_defaults\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.78s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}
