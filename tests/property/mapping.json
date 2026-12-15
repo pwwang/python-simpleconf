@@ -1,0 +1,313 @@
+{
+ "repo": "python-simpleconf",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_directive_detection_on_unreadable_sources",
+   "invariant": "Directive detection is total and returns the supplied extension / None for unreadable or invalid config-path strings (over-long names, embedded NUL) instead of raising.",
+   "primary_fix": "ddb9b747ae25215ce6c88ec29f82deabfe424769",
+   "fix_commits": [
+    "ddb9b747ae25215ce6c88ec29f82deabfe424769"
+   ],
+   "pre_fix_commit": "ffce2d7103fb61bf73b225f14c33959319da4620",
+   "demonstrated": "confirmed: ERRORED at pre-fix ffce2d7103"
+  },
+  {
+   "nodeid": "tests/property/test_config_props.py::test_public_api_exports",
+   "invariant": "The package declares exactly Config and ProfileConfig in __all__, both names resolve as module attributes, and star-import exports exactly __all__.",
+   "primary_fix": "2f28d0f5e2e9cb07ff2a89ec1bb29c53ca334706",
+   "fix_commits": [
+    "2f28d0f5e2e9cb07ff2a89ec1bb29c53ca334706"
+   ],
+   "pre_fix_commit": "a73b94eb771a71e5b8f42d28ead208db7662466f",
+   "demonstrated": "confirmed: ERRORED at pre-fix a73b94eb77"
+  },
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_loader_path_interface_and_sync_async_equivalence",
+   "invariant": "File loaders accept str, pathlib.Path, PanPath, and duck-typed paths exposing exists/read_text/read_bytes (sync and async), returning identical mappings.",
+   "primary_fix": "1ca3472802c7dc685180ee8c88d619064d58c744",
+   "fix_commits": [
+    "1ca3472802c7dc685180ee8c88d619064d58c744",
+    "d0af3463af10109acc672bb103d2cb0e6f8a803f"
+   ],
+   "pre_fix_commit": "a74a7afb35c3dc4a62933ef9454c12feb7029e21",
+   "demonstrated": "confirmed: ERRORED at pre-fix a74a7afb35"
+  },
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_toml_sync_async_modifier_equivalence",
+   "invariant": "Sync and async TOML loading agree for raw TOML and Jinja-templated TOML content, including byte-to-text fallback and template modification, independent of TOML backend specifics.",
+   "primary_fix": "e861a87517fecb9dfe68839368504e6093a478fa",
+   "fix_commits": [
+    "e861a87517fecb9dfe68839368504e6093a478fa",
+    "7676fae3128ea4923c7d354a7437baa6192d9799"
+   ],
+   "pre_fix_commit": "91f54b87cb72593855dd26b4ce5b11db2eece647",
+   "demonstrated": "confirmed: ERRORED at pre-fix 91f54b87cb"
+  },
+  {
+   "nodeid": "tests/property/test_config_props.py::test_profile_load_switch_and_restore_roundtrip",
+   "invariant": "ProfileConfig.load, load_one, use_profile (copy and in-place), and with_profile agree on profile content and metadata, merge base then target values, and restore the prior profile after switching.",
+   "primary_fix": "9a38080fe36c055a636c9e24e8d2e012a3b88ca8",
+   "fix_commits": [
+    "9a38080fe36c055a636c9e24e8d2e012a3b88ca8",
+    "eb540330d0c4205e15c363352da6a24b2e689abc",
+    "b9c36f3fbd284d5593875f6e98f9903dea1cf419"
+   ],
+   "pre_fix_commit": "155ead004633a6476785b99d3c1ede30ea9bd596",
+   "demonstrated": "confirmed: FAILED at pre-fix 155ead0046"
+  },
+  {
+   "nodeid": "tests/property/test_config_props.py::test_submodule_first_import_has_no_cycle",
+   "invariant": "Each public submodule and the package itself can be imported first in a fresh interpreter without circular-import failure.",
+   "primary_fix": "6a3bd603c93a26f9407788a73ccdb44343b786ce",
+   "fix_commits": [
+    "6a3bd603c93a26f9407788a73ccdb44343b786ce"
+   ],
+   "pre_fix_commit": "a7ec80b8c9d45fcabcf53a07d2bb2ffc92cd6d6b",
+   "demonstrated": "confirmed: ERRORED at pre-fix a7ec80b8c9"
+  },
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_ini_extension_alias_equivalence",
+   "invariant": "All INI extension aliases (ini, cfg, conf, config, rc and case variants) map to the ini loader and load identical INI content.",
+   "primary_fix": "f268c9999bea9caffded1200e03d7312f88ceaa4",
+   "fix_commits": [
+    "f268c9999bea9caffded1200e03d7312f88ceaa4"
+   ],
+   "pre_fix_commit": "3d792586b06e18dcebac3ef517438dda9047552d",
+   "demonstrated": "confirmed: FAILED at pre-fix 3d792586b0"
+  },
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_loaders_preserve_nested_containers",
+   "invariant": "Loading JSON/dict configurations and recursively merging configs preserves nested list and dict containers and mixed scalar values without coercing containers or mutating input mappings.",
+   "primary_fix": "23727ddfa5e5adf97c957e950e45c9f28cda41ea",
+   "fix_commits": [
+    "23727ddfa5e5adf97c957e950e45c9f28cda41ea",
+    "f256a3ee376e24e0c8fe66a8af1e546bdebd81dc"
+   ],
+   "pre_fix_commit": "49052ee836d401c13d03c5973d0415536ba81d25",
+   "demonstrated": "confirmed: FAILED at pre-fix 49052ee836"
+  },
+  {
+   "nodeid": "tests/property/test_loader_props.py::test_late_config_overrides_and_ini_defaults",
+   "invariant": "Later configs override earlier ones, reloading an earlier source last moves it to the end so it wins, and INI DEFAULT/default sections load as the default profile.",
+   "primary_fix": "8ffcce1a9826ca6d543630a3c61eef4079f94fd2",
+   "fix_commits": [
+    "8ffcce1a9826ca6d543630a3c61eef4079f94fd2"
+   ],
+   "pre_fix_commit": "3e971ca651d4edceb2ecf12f2d40b01f24430f9e",
+   "demonstrated": "confirmed: FAILED at pre-fix 3e971ca651"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "9900b29330a3919cab3d35cf7ef4e317158ee02e",
+   "date": "2026-11-30",
+   "subject": "deps: allow panpath 0.5.x by widening the upper bound (#4)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "dependency constraint only (pyproject.toml: widen panpath upper bound) - no runtime code change"
+  },
+  {
+   "sha": "ddb9b747ae25215ce6c88ec29f82deabfe424769",
+   "date": "2026-07-29",
+   "subject": "fix: fix error for _read_first_lines when file name is too long",
+   "module": "simpleconf/utils.py",
+   "kind": "code",
+   "test": "tests/property/test_loader_props.py::test_directive_detection_on_unreadable_sources"
+  },
+  {
+   "sha": "2f28d0f5e2e9cb07ff2a89ec1bb29c53ca334706",
+   "date": "2026-03-06",
+   "subject": "fix: add __all__ declaration for public API in __init__.py",
+   "module": "simpleconf/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_config_props.py::test_public_api_exports"
+  },
+  {
+   "sha": "a73b94eb771a71e5b8f42d28ead208db7662466f",
+   "date": "2026-03-06",
+   "subject": "chore: update diot to 0.3.3 (implement #2)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "dependency/lockfile update only (diot 0.3.3 in poetry.lock/pyproject.toml) - no runtime code change"
+  },
+  {
+   "sha": "e861a87517fecb9dfe68839368504e6093a478fa",
+   "date": "2026-02-24",
+   "subject": "fix: ensure content is modified before loading in async TomlLoader",
+   "module": "simpleconf/loaders/toml.py",
+   "kind": "code",
+   "test": "tests/property/test_loader_props.py::test_toml_sync_async_modifier_equivalence"
+  },
+  {
+   "sha": "1ca3472802c7dc685180ee8c88d619064d58c744",
+   "date": "2026-01-06",
+   "subject": "fix: update loaders to handle file reading with PanPath",
+   "module": "simpleconf/loaders/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_loader_props.py::test_loader_path_interface_and_sync_async_equivalence"
+  },
+  {
+   "sha": "d0af3463af10109acc672bb103d2cb0e6f8a803f",
+   "date": "2026-01-06",
+   "subject": "fix: update file loaders to use PanPath for file handling",
+   "module": "simpleconf/loaders/json.py",
+   "kind": "code",
+   "test": "tests/property/test_loader_props.py::test_loader_path_interface_and_sync_async_equivalence"
+  },
+  {
+   "sha": "7676fae3128ea4923c7d354a7437baa6192d9799",
+   "date": "2026-01-04",
+   "subject": "fix: handle TypeError when loading TOML content in TomlLoader (0.8.0)",
+   "module": "simpleconf/loaders/toml.py",
+   "kind": "code",
+   "test": "tests/property/test_loader_props.py::test_toml_sync_async_modifier_equivalence"
+  },
+  {
+   "sha": "b9c36f3fbd284d5593875f6e98f9903dea1cf419",
+   "date": "2025-08-29",
+   "subject": "fix: correct assignment in ProfileConfig's load_one and use_profile methods",
+   "module": "simpleconf/config.py",
+   "kind": "code",
+   "test": "tests/property/test_config_props.py::test_profile_load_switch_and_restore_roundtrip"
+  },
+  {
+   "sha": "df43ed3ca535e7823a12f84db9937a792e04416e",
+   "date": "2025-02-19",
+   "subject": "fix: simplify type alias definition for LoaderType to fix issue with python3.9",
+   "module": "simpleconf/config.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing-only Python 3.9 compatibility change (removes TypeAlias syntax/import) - no runtime behaviour difference on current Python"
+  },
+  {
+   "sha": "b6a3ac6630d92aaf3f762e98ebe0014417452480",
+   "date": "2025-02-19",
+   "subject": "fix: update test_require_package to improve platform-specific assertions",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only (platform-specific assertions in tests/test_utils.py)"
+  },
+  {
+   "sha": "bd9c3cb7fec8bc49322a2e28a9c342b9e698414b",
+   "date": "2025-02-19",
+   "subject": "fix: fix tests for utils.require_package",
+   "module": "simpleconf/loaders/toml.py",
+   "kind": "code",
+   "test": null,
+   "reason": "comment/coverage-pragma-only change in simpleconf/loaders/toml.py plus test assertion updates - no runtime behaviour change"
+  },
+  {
+   "sha": "6a3bd603c93a26f9407788a73ccdb44343b786ce",
+   "date": "2025-02-19",
+   "subject": "fix: fix cyclic import",
+   "module": "simpleconf/caster.py",
+   "kind": "code",
+   "test": "tests/property/test_config_props.py::test_submodule_first_import_has_no_cycle"
+  },
+  {
+   "sha": "ea04f8a63a9d54026a76417519fd485d58cd8382",
+   "date": "2023-06-26",
+   "subject": "\ud83d\udc9a Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only (.github/workflows/build.yml)"
+  },
+  {
+   "sha": "6543d4b5b881f84a1c3d84c8dc0e0ea661e2beba",
+   "date": "2023-02-06",
+   "subject": "\u2b07\ufe0f Keep rtoml 0.8 because of samuelcolvin/rtoml#57",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "dependency pin/lockfile only (keep rtoml 0.8 in poetry.lock/pyproject.toml)"
+  },
+  {
+   "sha": "798c2e1eb4bbd19296b620a25badb08807ad064a",
+   "date": "2022-05-10",
+   "subject": "\u270f\ufe0f Fix typos in README.md",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (README.md typos)"
+  },
+  {
+   "sha": "b649205e4a9dfcf6e8ebd7f9d85131c52e57356f",
+   "date": "2020-04-22",
+   "subject": "Update pyproject.toml to fix dephell error",
+   "module": "simpleconf.py",
+   "kind": "code",
+   "test": null,
+   "reason": "packaging metadata and version-string bump only (pyproject.toml/setup.py/simpleconf.py __version__) - no runtime behaviour change"
+  },
+  {
+   "sha": "f268c9999bea9caffded1200e03d7312f88ceaa4",
+   "date": "2020-01-10",
+   "subject": "Fix when a config file with extension .config",
+   "module": "simpleconf.py",
+   "kind": "code",
+   "test": "tests/property/test_loader_props.py::test_ini_extension_alias_equivalence"
+  },
+  {
+   "sha": "9a38080fe36c055a636c9e24e8d2e012a3b88ca8",
+   "date": "2019-12-17",
+   "subject": "Fix _with",
+   "module": "simpleconf.py",
+   "kind": "code",
+   "test": "tests/property/test_config_props.py::test_profile_load_switch_and_restore_roundtrip"
+  },
+  {
+   "sha": "23727ddfa5e5adf97c957e950e45c9f28cda41ea",
+   "date": "2019-07-16",
+   "subject": "Fix BoxList not imported",
+   "module": "simpleconf.py",
+   "kind": "code",
+   "test": "tests/property/test_loader_props.py::test_loaders_preserve_nested_containers"
+  },
+  {
+   "sha": "f256a3ee376e24e0c8fe66a8af1e546bdebd81dc",
+   "date": "2019-07-16",
+   "subject": "Fix box_intact_types not applied on update temporarily. Waiting for python-box update for a permnant fix.",
+   "module": "simpleconf.py",
+   "kind": "code",
+   "test": "tests/property/test_loader_props.py::test_loaders_preserve_nested_containers"
+  },
+  {
+   "sha": "7dfdfede3407e0c5f632c2f6ac8069f651872312",
+   "date": "2019-06-16",
+   "subject": "Fix Path issue with python3.5-6",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only (tests/fixt_simpleconf.py path handling)"
+  },
+  {
+   "sha": "d8846f53075001363977b6c395c7c7e88eac7110",
+   "date": "2019-06-16",
+   "subject": "Fix pyproject.toml",
+   "module": "setup.py",
+   "kind": "code",
+   "test": null,
+   "reason": "packaging/build configuration only (setup.py removed, pyproject package path corrected) - no runtime code change"
+  },
+  {
+   "sha": "eb540330d0c4205e15c363352da6a24b2e689abc",
+   "date": "2019-04-27",
+   "subject": "Fix _profile fitted in config",
+   "module": "simpleconf.py",
+   "kind": "code",
+   "test": "tests/property/test_config_props.py::test_profile_load_switch_and_restore_roundtrip"
+  },
+  {
+   "sha": "8ffcce1a9826ca6d543630a3c61eef4079f94fd2",
+   "date": "2019-04-17",
+   "subject": "Fix: default for ini configuration, populate late loaded configuraion. 0.0.4",
+   "module": "simpleconf.py",
+   "kind": "code",
+   "test": "tests/property/test_loader_props.py::test_late_config_overrides_and_ini_defaults"
+  }
+ ]
+}
