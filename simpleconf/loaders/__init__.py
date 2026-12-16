@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 from abc import ABC, abstractmethod
-from typing import Any, Callable, List, Dict
+from typing import TYPE_CHECKING, Any, Callable, List, Dict
 from pathlib import Path
 
 from ..caster import (
@@ -17,6 +17,10 @@ from ..caster import (
     json_caster,
     toml_caster,
 )
+
+if TYPE_CHECKING:  # pragma: no cover
+    # Only used in annotations; imported at runtime where needed
+    from diot import Diot
 
 _ENV_CASTERS = [
     int_caster,
