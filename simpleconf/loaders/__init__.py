@@ -2,11 +2,9 @@ from __future__ import annotations
 
 import os
 from abc import ABC, abstractmethod
-from typing import Any, Callable, List, Dict
+from typing import TYPE_CHECKING, Any, Callable, List, Dict
 from pathlib import Path
 
-from diot import Diot
-from panpath import PanPath
 from ..caster import (
     cast,
     cast_value,
@@ -20,6 +18,10 @@ from ..caster import (
     toml_caster,
 )
 
+if TYPE_CHECKING:  # pragma: no cover
+    # Only used in annotations; imported at runtime where needed
+    from diot import Diot
+
 _ENV_CASTERS = [
     int_caster,
     float_caster,
@@ -30,6 +32,18 @@ _ENV_CASTERS = [
     json_caster,
     toml_caster,
 ]
+
+
+def __getattr__(name: str):
+    # Loaded on demand (and kept importable) so importing simpleconf.loaders
+    # does not pull in diot/panpath eagerly.
+    if name == "Diot":
+        from diot import Diot
+        return Diot
+    if name == "PanPath":
+        from panpath import PanPath
+        return PanPath
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 class Loader(ABC):
@@ -43,6 +57,8 @@ class Loader(ABC):
     def _convert_path(conf: str | Path) -> Path:
         """Convert the conf to Path if it is a string"""
         if isinstance(conf, (str, Path)):
+            from panpath import PanPath
+
             return PanPath(conf)
         return conf
 
@@ -59,6 +75,8 @@ class Loader(ABC):
         """Convert the loaded configuration to Diot"""
         if cls.CASTERS:
             loaded = cast(loaded, cls.CASTERS)
+
+        from diot import Diot
 
         return Diot(loaded)
 
@@ -135,6 +153,8 @@ class Loader(ABC):
     @classmethod
     def _convert_with_profiles(cls, conf: Any, loaded: Any) -> Diot:
         """Convert the loaded configuration with profiles to Diot"""
+        from diot import Diot
+
         return Diot(loaded)
 
     def _exists(self, conf: str | Path, ignore_exist: bool) -> bool:
