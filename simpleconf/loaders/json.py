@@ -23,7 +23,7 @@ class JsonLoader(Loader, LoaderModifierMixin):
             return {}
 
         conf = self.__class__._convert_path(conf)
-        content = conf.read_text()
+        content = conf.read_text(encoding="utf-8")
         content = self._modifier(content)
         return json.loads(content)
 

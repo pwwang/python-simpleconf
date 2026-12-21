@@ -58,6 +58,7 @@ dev = [
     "liquidpy>=0.8,<0.9",
     "panpath[all-async]>=0.4.10,<0.6",
     "flake8>=7.3.0",
+    "hypothesis>=6.141.1",
 ]
 
 [tool.pytest.ini_options]
