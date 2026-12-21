@@ -1,6 +1,6 @@
 __all__ = ["Config", "ProfileConfig"]
 
-__version__ = "0.9.8"
+__version__ = "0.9.9"
 
 _SUBMODULES = ("config", "utils", "caster", "exceptions", "loaders")
 

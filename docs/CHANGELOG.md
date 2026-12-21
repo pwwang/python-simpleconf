@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.9.9
+
+- perf: import simpleconf lazily; defer diot/panpath to load time (import ~350x faster) (#6)
+- test: property tests for historical bug fixes (#7)
+- test: implicit invariants audit: proofs, argued-only invariants and minimized counterexamples (#5)
+
 ## 0.9.8
 
 - deps: allow panpath 0.5.x by widening the upper bound (#4)
