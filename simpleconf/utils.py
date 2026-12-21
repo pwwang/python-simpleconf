@@ -46,7 +46,7 @@ def _read_first_lines(conf: Any) -> List[str]:
         return []
 
     try:
-        return path.read_text(errors="replace").split("\n")[:5]
+        return path.read_text(encoding="utf-8", errors="replace").split("\n")[:5]
     except Exception:
         return []
 
@@ -165,7 +165,7 @@ def load_dotenv_file(env_path: str) -> Dict[str, str]:
     dotenv_file = Path(env_path)
     if not dotenv_file.exists():
         return {}
-    content = dotenv_file.read_text()
+    content = dotenv_file.read_text(encoding="utf-8")
     sio = io.StringIO(content)
     return dict(dotenv.dotenv_values(stream=sio))
 

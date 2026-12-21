@@ -53,7 +53,7 @@ class EnvLoader(Loader, LoaderModifierMixin):
             return {}
 
         conf = self.__class__._convert_path(conf)
-        content = conf.read_text()  # so that cloud paths work
+        content = conf.read_text(encoding="utf-8")  # so that cloud paths work
         modified = self._modifier(content)
         str_modified = modified.decode() if isinstance(modified, bytes) else modified
         sio = io.StringIO(str_modified)  # type: ignore[arg-type]

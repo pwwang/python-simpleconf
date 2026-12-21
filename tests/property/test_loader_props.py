@@ -75,14 +75,14 @@ class _PathShim:
     async def a_exists(self):
         return True
 
-    def read_text(self):
-        return self._path.read_text()
+    def read_text(self, encoding=None):
+        return self._path.read_text(encoding=encoding)
 
     def read_bytes(self):
         return self._path.read_bytes()
 
-    async def a_read_text(self):
-        return self._path.read_text()
+    async def a_read_text(self, encoding="utf-8"):
+        return self._path.read_text(encoding=encoding)
 
     async def a_read_bytes(self):
         return self._path.read_bytes()
@@ -110,7 +110,7 @@ def test_loader_path_interface_and_sync_async_equivalence(tmp_path, data):
     from simpleconf.utils import get_loader
 
     json_path = tmp_path / "config.json"
-    json_path.write_text(json.dumps(data))
+    json_path.write_text(json.dumps(data), encoding="utf-8")
     loader = get_loader("json")
     assert loader.load(str(json_path)) == data
     assert loader.load(json_path) == data
@@ -120,7 +120,7 @@ def test_loader_path_interface_and_sync_async_equivalence(tmp_path, data):
     assert asyncio.run(loader.a_load(_PathShim(json_path))) == data
 
     yaml_path = tmp_path / "config.yaml"
-    yaml_path.write_text(yaml.safe_dump(data, sort_keys=False))
+    yaml_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
     yloader = get_loader("yaml")
     assert yloader.load(str(yaml_path)) == data
     assert yloader.load(yaml_path) == data
@@ -140,7 +140,8 @@ def test_toml_sync_async_modifier_equivalence(tmp_path, n, word):
     expected = {"a": n, "name": word}
     plain_path = tmp_path / "config.toml"
     plain_path.write_text(
-        f"a = {n}\nname = {json.dumps(word, ensure_ascii=False)}\n"
+        f"a = {n}\nname = {json.dumps(word, ensure_ascii=False)}\n",
+        encoding="utf-8",
     )
     raw_loader = get_loader("toml")
     assert raw_loader.load(plain_path) == expected
@@ -151,7 +152,7 @@ def test_toml_sync_async_modifier_equivalence(tmp_path, n, word):
         f"name = \"{{{{ '{word}' }}}}\"\n"
     )
     tmpl_path = tmp_path / "config.toml.j2"
-    tmpl_path.write_text(template_content)
+    tmpl_path.write_text(template_content, encoding="utf-8")
     j2_loader = get_loader("toml.j2")
     expected_tmpl = {"a": n + 1, "name": word}
     assert j2_loader.load(tmpl_path) == expected_tmpl
@@ -168,7 +169,7 @@ def test_loaders_preserve_nested_containers(tmp_path, data):
     expected = copy.deepcopy(raw)
 
     path = tmp_path / "config.json"
-    path.write_text(json.dumps(raw))
+    path.write_text(json.dumps(raw), encoding="utf-8")
     loaded = Config.load(path)
     assert loaded == expected
     assert isinstance(loaded["nested-list"], list)
@@ -202,8 +203,8 @@ def test_ini_extension_alias_equivalence(tmp_path, entries):
     )
     config_path = tmp_path / "config.config"
     ini_path = tmp_path / "config.ini"
-    config_path.write_text(content)
-    ini_path.write_text(content)
+    config_path.write_text(content, encoding="utf-8")
+    ini_path.write_text(content, encoding="utf-8")
 
     loaded_config = Config.load(config_path)
     loaded_ini = Config.load(ini_path)
@@ -222,14 +223,14 @@ def test_late_config_overrides_and_ini_defaults(tmp_path, first, second):
     p1 = tmp_path / "first.ini"
     p2 = tmp_path / "second.ini"
     p1.write_text(
-        "[DEFAULT]\n" + "".join(
-            f"{key} = {value}\n" for key, value in first.items()
-        )
+        "[DEFAULT]\n"
+        + "".join(f"{key} = {value}\n" for key, value in first.items()),
+        encoding="utf-8",
     )
     p2.write_text(
-        "[default]\n" + "".join(
-            f"{key} = {value}\n" for key, value in second.items()
-        )
+        "[default]\n"
+        + "".join(f"{key} = {value}\n" for key, value in second.items()),
+        encoding="utf-8",
     )
     assert Config.load(p1) == first
     assert Config.load(p2) == second

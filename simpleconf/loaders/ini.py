@@ -52,7 +52,7 @@ class IniLoader(Loader, LoaderModifierMixin):
             return {"default": {}}
 
         conf = self.__class__._convert_path(conf)
-        content = conf.read_text()
+        content = conf.read_text(encoding="utf-8")
         content = self._modifier(content)
         return iniconfig.IniConfig(conf, content).sections
 
